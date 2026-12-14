@@ -1,5 +1,6 @@
 ---
 title: "The beautiful problem mathematics still can’t solve"
+date: 2026-12-13 12:00:00 -0800
 author: Editorial draft
 summary: "In 1859, Bernhard Riemann connected the prime numbers to a hidden landscape. One extraordinary claim about that landscape remains beyond our reach."
 image: /assets/images/critical-line.svg

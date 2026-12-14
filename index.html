@@ -1,28 +1,44 @@
 ---
 layout: default
 ---
-<section class="feed" aria-label="Articles">
 {% if site.posts.size == 0 %}
-  <p class="empty-state">No articles published yet.</p>
+  <p class="empty-state">No essays published yet.</p>
 {% else %}
-  <ol class="post-list">
-    {% for post in site.posts %}
-      {% assign words = post.content | number_of_words %}
-      {% assign mins = words | plus: 199 | divided_by: 200 %}
-      {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-      {% assign post_summary = post.summary | default: post.dek | default: post.short_dek %}
-      <li class="post-item">
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
-        <p class="meta">
-          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
-          <span aria-hidden="true">·</span>
-          <span>{{ post.author }}</span>
-          <span aria-hidden="true">·</span>
-          <span>{{ mins }} min read</span>
-        </p>
-      </li>
-    {% endfor %}
-  </ol>
+  {% assign latest = site.posts.first %}
+  {% assign latest_words = latest.content | number_of_words %}
+  {% assign latest_mins = latest_words | plus: 199 | divided_by: 200 %}
+  {% if latest_mins < 1 %}{% assign latest_mins = 1 %}{% endif %}
+  {% assign latest_summary = latest.summary | default: latest.dek | default: latest.short_dek %}
+
+  <section class="lead-post" aria-label="Latest essay">
+    <p class="kicker">Latest · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time></p>
+    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+    {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
+    <div class="lead-footer">
+      <p class="meta">{{ latest.author }} · {{ latest_mins }} min read</p>
+      <a class="read-more" href="{{ latest.url | relative_url }}">Read essay →</a>
+    </div>
+  </section>
+
+  {% if site.posts.size > 1 %}
+  <section class="archive" aria-label="Archive">
+    <h2 class="section-label">Archive</h2>
+    <ol class="post-list">
+      {% for post in site.posts offset:1 %}
+        {% assign words = post.content | number_of_words %}
+        {% assign mins = words | plus: 199 | divided_by: 200 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        {% assign post_summary = post.summary | default: post.dek | default: post.short_dek %}
+        <li class="post-item">
+          <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+          <div class="post-item-body">
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
+            <p class="meta">{{ post.author }} · {{ mins }} min read</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
 {% endif %}
-</section>

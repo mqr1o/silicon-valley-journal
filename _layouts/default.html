@@ -6,7 +6,7 @@
   <title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title }}</title>
   {% assign meta_desc = page.summary | default: page.dek | default: page.description | default: site.description %}
   <meta name="description" content="{{ meta_desc | escape }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#faf9f6">
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
   <meta property="og:description" content="{{ meta_desc | escape }}">
   <meta property="og:type" content="{% if page.layout == 'article' %}article{% else %}website{% endif %}">
@@ -17,15 +17,19 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   <script src="{{ '/assets/app.js' | relative_url }}" defer></script>
 </head>
 <body data-baseurl="{{ site.baseurl }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header shell">
-    <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
+    <div class="brand">
+      <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
+      <p class="tagline">Science, technology, and ideas.</p>
+    </div>
     <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Essays</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       <button type="button" class="search-trigger" data-search-open aria-label="Search articles">Search</button>
@@ -35,7 +39,7 @@
   <main id="main" class="shell">{{ content }}</main>
 
   <footer class="site-footer shell">
-    <span>Silicon Valley Journal</span>
+    <span>Silicon Valley Journal · Aansh Bali &amp; Jack Ten Bosch</span>
     <span class="footer-links">
       <a href="{{ '/about/' | relative_url }}">About</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
@@ -48,7 +52,7 @@
       <h2 id="search-title">Search</h2>
       <button type="submit" class="close-button" aria-label="Close search">×</button>
     </form>
-    <input id="search-input" type="search" autocomplete="off" placeholder="Search articles…" aria-label="Search articles">
+    <input id="search-input" type="search" autocomplete="off" placeholder="Search essays…" aria-label="Search essays">
     <p id="search-status" role="status"></p>
     <div id="search-results"></div>
   </dialog>
