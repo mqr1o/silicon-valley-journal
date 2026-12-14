@@ -38,7 +38,7 @@
   <circle cx="360" cy="200" r="5.5" fill="#f4f2ec" stroke="#9a5b25" stroke-width="2.2"/>
 
   <!-- Minimal labels -->
-  <g font-family="Georgia,serif" font-size="14" fill="#4f4f4a">
+  <g font-family="'Times New Roman',Times,serif" font-size="14" fill="#4f4f4a">
     <text x="360" y="378" text-anchor="middle" fill="#9a5b25">s = 1</text>
     <text x="184" y="228" text-anchor="middle">−2</text>
     <text x="96" y="228" text-anchor="middle">−4</text>
