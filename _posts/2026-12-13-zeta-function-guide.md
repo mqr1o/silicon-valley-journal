@@ -9,7 +9,7 @@ image_caption: "The series converges only for Re(s) > 1; analytic continuation e
 
 For a complex number s whose real part is greater than one, the Riemann zeta function is defined by this convergent series:
 
-<div class="equation-card"><span class="small-label">THE STARTING POINT · Re(s) &gt; 1</span><div>ζ(s) = 1 + 1/2ˢ + 1/3ˢ + ⋯</div><p>The formula has a domain. That detail matters.</p></div>
+<div class="equation-card"><span class="small-label">THE STARTING POINT (Re(s) &gt; 1)</span><div>ζ(s) = 1 + 1/2ˢ + 1/3ˢ + ⋯</div><p>The formula has a domain. That detail matters.</p></div>
 
 For example, s = 2 gives 1 + 1/4 + 1/9 + 1/16 and so on. Add more terms and the running total approaches a finite value.
 

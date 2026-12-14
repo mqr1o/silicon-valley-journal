@@ -1,4 +1,4 @@
-# Launch research — December 13, 2026
+# Launch research, December 13, 2026
 
 The Riemann hypothesis was the topic confirmed by Aansh. No particular modern claimed-proof paper was requested. The launch edition therefore covers Riemann’s 1859 paper, its historical significance, and the current open problem.
 

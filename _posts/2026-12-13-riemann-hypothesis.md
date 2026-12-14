@@ -42,8 +42,8 @@ The distinction is the heart of the story. An impressive computation is evidence
 ## Read the sources
 
 - [Riemann’s 1859 paper, English translation by David R. Wilkins (PDF)](https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf)
-- [Original manuscript and historical context — Clay Mathematics Institute](https://www.claymath.org/collections/riemanns-1859-manuscript/)
-- [Official problem description — Enrico Bombieri (PDF)](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf)
-- [Definitions and zeros — NIST Digital Library of Mathematical Functions](https://dlmf.nist.gov/25.10)
+- [Original manuscript and historical context, Clay Mathematics Institute](https://www.claymath.org/collections/riemanns-1859-manuscript/)
+- [Official problem description, Enrico Bombieri (PDF)](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf)
+- [Definitions and zeros, NIST Digital Library of Mathematical Functions](https://dlmf.nist.gov/25.10)
 
 *Prepared as an AI-assisted launch draft on December 13, 2026. Founder review is pending. The assessment of significance is editorial analysis; the mathematical claims are sourced above.*

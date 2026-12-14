@@ -40,7 +40,7 @@ layout: default
           </div>
           {% if post.image %}
           <a class="post-thumb frame visual-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-            <img src="{{ post.image | relative_url }}?v={{ asset_v }}" alt="" width="640" height="400" loading="lazy">
+            <img src="{{ post.image | relative_url }}?v={{ asset_v }}" alt="" width="640" height="400" loading="lazy" decoding="async">
           </a>
           {% endif %}
         </li>

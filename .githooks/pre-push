@@ -1,0 +1,5 @@
+#!/bin/sh
+# You may not change this file without first getting Jack or Aansh's approval.
+set -eu
+repo_root="$(git rev-parse --show-toplevel)"
+exec python3 "$repo_root/scripts/check-invariants.py"

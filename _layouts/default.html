@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title }}</title>
-  {% assign meta_desc = page.summary | default: page.dek | default: page.description | default: site.description %}
+  <title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title }}</title>
+  {% assign meta_desc = page.summary | default: page.description | default: site.description %}
   <meta name="description" content="{{ meta_desc | escape }}">
   <meta name="theme-color" content="#faf9f6">
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
@@ -15,8 +15,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}?v={{ asset_v }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ asset_v }}">
-  <script src="{{ '/assets/app.js' | relative_url }}?v={{ asset_v }}" defer></script>
+  <style>{% include style.css %}</style>
 </head>
 <body data-baseurl="{{ site.baseurl }}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,5 +50,6 @@
     <p id="search-status" role="status"></p>
     <div id="search-results"></div>
   </dialog>
+  <script>{% include search.js %}</script>
 </body>
 </html>
