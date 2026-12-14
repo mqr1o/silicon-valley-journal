@@ -1,4 +1,4 @@
-<!doctype html>
+{% assign asset_v = site.time | date: '%s' %}{% if site.github.build_revision %}{% assign asset_v = site.github.build_revision | slice: 0, 8 %}{% endif %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -13,42 +13,44 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}?v={{ asset_v }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
-  <script src="{{ '/assets/app.js' | relative_url }}" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ asset_v }}">
+  <script src="{{ '/assets/app.js' | relative_url }}?v={{ asset_v }}" defer></script>
 </head>
 <body data-baseurl="{{ site.baseurl }}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header shell">
-    <div class="brand">
-      <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
-      <p class="tagline">Science, technology, and ideas.</p>
-    </div>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Essays</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      <button type="button" class="search-trigger" data-search-open aria-label="Search articles">Search</button>
-    </nav>
-  </header>
+  <div class="center">
+    <header class="site-header cluster">
+      <div>
+        <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
+        <p class="tagline">Science, technology, and ideas.</p>
+      </div>
+      <nav class="site-nav cluster" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Essays</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <button type="button" class="search-trigger" data-search-open aria-label="Search essays">Search</button>
+      </nav>
+    </header>
 
-  <main id="main" class="shell">{{ content }}</main>
+    <main id="main">{{ content }}</main>
 
-  <footer class="site-footer shell">
-    <span>Silicon Valley Journal · Aansh Bali &amp; Jack Ten Bosch</span>
-    <span class="footer-links">
-      <a href="{{ '/about/' | relative_url }}">About</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      <a href="https://github.com/{{ site.repository }}">GitHub</a>
-    </span>
-  </footer>
+    <footer class="site-footer cluster">
+      <span>Silicon Valley Journal · Aansh Bali &amp; Jack Ten Bosch</span>
+      <span class="cluster">
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="https://github.com/{{ site.repository }}">GitHub</a>
+      </span>
+    </footer>
+  </div>
 
   <dialog class="search-dialog" aria-labelledby="search-title">
-    <form method="dialog" class="search-header">
+    <form method="dialog" class="cluster">
       <h2 id="search-title">Search</h2>
       <button type="submit" class="close-button" aria-label="Close search">×</button>
     </form>

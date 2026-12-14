@@ -1,15 +1,16 @@
 ---
 layout: default
 ---
+{% assign asset_v = site.time | date: '%s' %}{% if site.github.build_revision %}{% assign asset_v = site.github.build_revision | slice: 0, 8 %}{% endif %}
 {% assign words = content | number_of_words %}
 {% assign mins = words | plus: 199 | divided_by: 200 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
 {% assign article_summary = page.summary | default: page.dek | default: page.short_dek %}
 
-<article class="article">
-  <header class="article-header">
+<article class="prose stack" style="--stack-space: var(--space-l)">
+  <header class="article-header stack" style="--stack-space: var(--space-xs)">
     <h1>{{ page.title }}</h1>
-    {% if article_summary %}<p class="article-summary">{{ article_summary }}</p>{% endif %}
+    {% if article_summary %}<p class="summary">{{ article_summary }}</p>{% endif %}
     <p class="meta">
       <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
       <span aria-hidden="true">·</span>
@@ -20,17 +21,19 @@ layout: default
   </header>
 
   {% if page.image %}
-  <figure class="article-figure">
-    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
-    {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+  <figure class="article-figure stack" style="--stack-space: var(--space-xs)">
+    <div class="frame">
+      <img src="{{ page.image | relative_url }}?v={{ asset_v }}" alt="{{ page.image_alt | default: page.title | escape }}" width="640" height="400">
+    </div>
+    {% if page.image_caption %}<figcaption class="meta">{{ page.image_caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
 
-  <div class="article-body">
+  <div class="article-body stack" style="--stack-space: var(--space-m)">
     {{ content }}
   </div>
 
   <footer class="article-footer">
-    <a class="back-link" href="{{ '/' | relative_url }}">← All articles</a>
+    <a class="read-more" href="{{ '/' | relative_url }}">← All essays</a>
   </footer>
 </article>

@@ -31,7 +31,7 @@ The site automatically puts the newest article in the lead spot, lists older ess
 ## Visuals rule: code-native only
 
 - **No raster images (PNG, JPG, WebP, GIF).** Every visual must be AI-generated as native code on the machine—lightweight standalone SVG in `assets/images/` (or minimal inline vector/canvas code) so the site stays tiny, instant, crisp at every DPI, and free of image-hosting or caching bloat.
-- **Standard frame:** `640×400` (`16:10`, `viewBox="0 0 640 400"`), matching the journal palette (`#18251e` deep forest plate, `#d9c084` / `#f0dfa9` gold accent, `#8fb39a` sage, `#f0eee2` cream text) so every essay's graphic reads cleanly both as a lead hero and as an archive thumbnail.
+- **Standard frame:** `640×400` (`16:10`, `viewBox="0 0 640 400"`), styled as **ink-on-paper diagrams** (`#f4f2ec` subtle vellum ground, `#1a1a18` ink, `#e3e0d6` faint grid, `#274736` forest green and `#9a5b25` amber accents) so every essay's graphic integrates natively with the paper page at both hero and thumbnail sizes.
 - `image` is optional—text-only essays still render cleanly without broken frames.
 
 > This repository is **public**. Keep unpublished drafts local until ready to publish.
