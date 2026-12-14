@@ -1,11 +1,7 @@
 ---
 title: "Six manuscript pages. A question for the ages."
-dek: "A reading companion to the 1859 paper that changed the way mathematicians study prime numbers."
-short_dek: "Return to the original paper—and the striking admission at its heart."
-category: From the archive
-format: Paper notes
-reading_time: 3
-illustration: /assets/images/paper.svg
+author: Editorial draft
+summary: "A reading companion to the 1859 paper that changed the way mathematicians study prime numbers."
 ---
 ## The paper on the desk
 

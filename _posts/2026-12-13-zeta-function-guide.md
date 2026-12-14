@@ -1,10 +1,7 @@
 ---
 title: "A beginner’s guide to the zeta function"
-dek: "An infinite sum, a complex plane, and the small but essential distinction between a function and a formula."
-short_dek: "The notation behind the hypothesis, without the intimidation."
-category: The explainer
-format: Field guide
-reading_time: 3
+author: Editorial draft
+summary: "An infinite sum, a complex plane, and the small but essential distinction between a function and a formula."
 ---
 ## Start with a sum
 

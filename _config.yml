@@ -1,5 +1,5 @@
 title: Silicon Valley Journal
-description: Ideas worth understanding. A journal of science, technology, and the people building what comes next.
+description: Science, technology, and ideas. Founded by Aansh Bali and Jack Ten Bosch.
 url: https://mqr1o.github.io
 baseurl: /silicon-valley-journal
 repository: mqr1o/silicon-valley-journal
@@ -14,11 +14,10 @@ defaults:
       type: posts
     values:
       layout: article
-      author: Editorial draft
-      review_status: AI-assisted draft · Pending founder review
+      author: Silicon Valley Journal
 exclude:
+  - AGENTS.md
   - README.md
-  - CONTRIBUTING.md
   - templates
   - research
   - Gemfile

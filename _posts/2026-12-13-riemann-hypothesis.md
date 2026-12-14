@@ -1,12 +1,10 @@
 ---
 title: "The beautiful problem mathematics still can’t solve"
-dek: "In 1859, Bernhard Riemann connected the prime numbers to a hidden landscape. One extraordinary claim about that landscape remains beyond our reach."
-short_dek: "Why a line through the complex plane has held mathematicians’ attention for generations."
-category: Mathematics
-format: The big idea
 author: Editorial draft
-reading_time: 5
-featured: true
+summary: "In 1859, Bernhard Riemann connected the prime numbers to a hidden landscape. One extraordinary claim about that landscape remains beyond our reach."
+image: /assets/images/critical-line.svg
+image_alt: "The first eight positive imaginary parts of zeta zeros on the critical line at real part one-half."
+image_caption: "The first eight positive-height nontrivial zeros, rounded for display. A finite picture cannot settle an infinite claim."
 ---
 There is something wonderfully unsettling about a question that fits in a sentence and resists generations of thought. The Riemann hypothesis is one of those questions. Its subject is the prime numbers; its language is a function of a complex variable; its ambition is to describe how much apparent disorder arithmetic permits.
 
