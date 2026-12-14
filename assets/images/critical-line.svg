@@ -1,68 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
   <title id="t">The critical line of the Riemann zeta function</title>
-  <desc id="d">Ink-on-paper diagram of the critical strip 0 to 1 with the first eight positive nontrivial zeros plotted along the vertical line Re(s) = 1/2.</desc>
-  <defs>
-    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#e3e0d6" stroke-width="0.7"/>
-    </pattern>
-  </defs>
-  <rect width="640" height="400" fill="#f4f2ec"/>
-  <rect width="640" height="400" fill="url(#g)"/>
+  <desc id="d">The first eight positive nontrivial zeros of the Riemann zeta function plotted along Re(s) = 1/2.</desc>
 
-  <!-- Critical strip 0 < Re(s) < 1 -->
-  <rect x="208" y="56" width="224" height="280" fill="#274736" opacity="0.06"/>
-  <line x1="208" y1="56" x2="208" y2="336" stroke="#8a887e" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="432" y1="56" x2="432" y2="336" stroke="#8a887e" stroke-width="1" stroke-dasharray="3 4"/>
+  <!-- Subtle critical strip 0 < Re(s) < 1 -->
+  <rect x="200" y="24" width="240" height="320" fill="#274736" opacity="0.045"/>
 
-  <!-- Baseline axis -->
-  <line x1="96" y1="336" x2="544" y2="336" stroke="#1a1a18" stroke-width="1"/>
-  <g stroke="#c9c6bc" stroke-width="0.7">
-    <line x1="96" y1="224" x2="544" y2="224"/>
-    <line x1="96" y1="112" x2="544" y2="112"/>
-  </g>
+  <!-- Baseline -->
+  <line x1="120" y1="344" x2="520" y2="344" stroke="#b8b5ab" stroke-width="1"/>
 
-  <!-- Hardy Z-style oscillation along critical line -->
-  <path d="M320 336 C264 316 270 280 320 256.8 C356 240 352 230 320 218.3 C292 208 294 202 320 195.9 C358 186 358 174 320 165.6 C298 160 298 156 320 151.6 C352 144 352 132 320 125.5 C296 119 296 112 320 106.9 C344 102 344 97 320 93.4 C296 86 296 70 320 56" fill="none" stroke="#274736" stroke-width="1.25" opacity="0.55"/>
+  <!-- Oscillating curve through the zeros -->
+  <path d="M320 344 C260 320 266 280 320 256 C358 238 354 226 320 214 C290 202 292 195 320 188 C360 178 360 164 320 154 C296 148 296 143 320 138 C354 130 354 116 320 108 C294 101 294 94 320 88 C346 82 346 76 320 72 C294 64 294 44 320 24" fill="none" stroke="#274736" stroke-width="1.35" opacity="0.5"/>
 
   <!-- Critical line Re(s) = 1/2 -->
-  <line x1="320" y1="48" x2="320" y2="340" stroke="#274736" stroke-width="1.8"/>
+  <line x1="320" y1="20" x2="320" y2="348" stroke="#274736" stroke-width="1.6"/>
 
-  <!-- First 8 positive nontrivial zeros (y = 336 - t*5.6) -->
-  <g font-family="Georgia,serif" font-size="11.5" fill="#1a1a18">
-    <circle cx="320" cy="256.8" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="256.8" r="3.4" fill="#9a5b25"/>
-    <line x1="328" y1="256.8" x2="354" y2="256.8" stroke="#9a5b25" stroke-width="0.8"/><text x="362" y="260.5">14.135</text>
-
-    <circle cx="320" cy="218.3" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="218.3" r="3.4" fill="#9a5b25"/>
-    <line x1="286" y1="218.3" x2="312" y2="218.3" stroke="#9a5b25" stroke-width="0.8"/><text x="278" y="222" text-anchor="end">21.022</text>
-
-    <circle cx="320" cy="195.9" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="195.9" r="3.4" fill="#9a5b25"/>
-    <line x1="328" y1="195.9" x2="354" y2="195.9" stroke="#9a5b25" stroke-width="0.8"/><text x="362" y="199.5">25.011</text>
-
-    <circle cx="320" cy="165.6" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="165.6" r="3.4" fill="#9a5b25"/>
-    <line x1="286" y1="165.6" x2="312" y2="165.6" stroke="#9a5b25" stroke-width="0.8"/><text x="278" y="169.3" text-anchor="end">30.425</text>
-
-    <circle cx="320" cy="151.6" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="151.6" r="3.4" fill="#9a5b25"/>
-    <line x1="328" y1="151.6" x2="354" y2="151.6" stroke="#9a5b25" stroke-width="0.8"/><text x="362" y="155.3">32.935</text>
-
-    <circle cx="320" cy="125.5" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="125.5" r="3.4" fill="#9a5b25"/>
-    <line x1="286" y1="125.5" x2="312" y2="125.5" stroke="#9a5b25" stroke-width="0.8"/><text x="278" y="129.2" text-anchor="end">37.586</text>
-
-    <circle cx="320" cy="106.9" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="106.9" r="3.4" fill="#9a5b25"/>
-    <line x1="328" y1="106.9" x2="354" y2="106.9" stroke="#9a5b25" stroke-width="0.8"/><text x="362" y="110.6">40.919</text>
-
-    <circle cx="320" cy="93.4" r="7" fill="#9a5b25" opacity="0.14"/><circle cx="320" cy="93.4" r="3.4" fill="#9a5b25"/>
-    <line x1="286" y1="93.4" x2="312" y2="93.4" stroke="#9a5b25" stroke-width="0.8"/><text x="278" y="97.1" text-anchor="end">43.327</text>
+  <!-- First 8 positive nontrivial zeros -->
+  <g font-family="Georgia,serif" font-size="13" fill="#4f4f4a">
+    <circle cx="320" cy="256" r="4" fill="#9a5b25"/><text x="336" y="260">14.13</text>
+    <circle cx="320" cy="214" r="4" fill="#9a5b25"/><text x="304" y="218" text-anchor="end">21.02</text>
+    <circle cx="320" cy="188" r="4" fill="#9a5b25"/><text x="336" y="192">25.01</text>
+    <circle cx="320" cy="154" r="4" fill="#9a5b25"/><text x="304" y="158" text-anchor="end">30.42</text>
+    <circle cx="320" cy="138" r="4" fill="#9a5b25"/><text x="336" y="142">32.94</text>
+    <circle cx="320" cy="108" r="4" fill="#9a5b25"/><text x="304" y="112" text-anchor="end">37.59</text>
+    <circle cx="320" cy="88" r="4" fill="#9a5b25"/><text x="336" y="92">40.92</text>
+    <circle cx="320" cy="72" r="4" fill="#9a5b25"/><text x="304" y="76" text-anchor="end">43.33</text>
   </g>
 
-  <!-- Captions & ticks -->
-  <g font-family="-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="10.5" fill="#62625c">
-    <text x="32" y="34" letter-spacing="1.6" font-weight="600" fill="#274736">CRITICAL LINE · Re(s) = ½</text>
-    <text x="608" y="34" text-anchor="end" letter-spacing="1.4">FIRST 8 ZEROS</text>
-    <text x="86" y="340" text-anchor="end">0</text>
-    <text x="86" y="228" text-anchor="end">20</text>
-    <text x="86" y="116" text-anchor="end">40</text>
-    <text x="208" y="362" text-anchor="middle">0</text>
-    <text x="320" y="364" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="600" fill="#1a1a18">½</text>
-    <text x="432" y="362" text-anchor="middle">1</text>
+  <!-- Minimal axis marks -->
+  <g font-family="Georgia,serif" font-size="14" fill="#6e6e67">
+    <text x="200" y="372" text-anchor="middle">0</text>
+    <text x="320" y="374" text-anchor="middle" font-size="17" fill="#1a1a18">½</text>
+    <text x="440" y="372" text-anchor="middle">1</text>
   </g>
 </svg>

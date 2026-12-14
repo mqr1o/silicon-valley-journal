@@ -25,12 +25,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="center">
     <header class="site-header cluster">
-      <div>
-        <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
-        <p class="tagline">Science, technology, and ideas.</p>
-      </div>
+      <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
       <nav class="site-nav cluster" aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Essays</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <button type="button" class="search-trigger" data-search-open aria-label="Search essays">Search</button>
@@ -40,8 +36,8 @@
     <main id="main">{{ content }}</main>
 
     <footer class="site-footer cluster">
-      <span>Silicon Valley Journal · Aansh Bali &amp; Jack Ten Bosch</span>
-      <span class="cluster">
+      <span>Silicon Valley Journal</span>
+      <span class="footer-links cluster">
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a href="https://github.com/{{ site.repository }}">GitHub</a>

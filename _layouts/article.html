@@ -2,17 +2,16 @@
 layout: default
 ---
 {% assign asset_v = site.time | date: '%s' %}{% if site.github.build_revision %}{% assign asset_v = site.github.build_revision | slice: 0, 8 %}{% endif %}
-{% assign words = content | number_of_words %}
-{% assign mins = words | plus: 199 | divided_by: 200 %}
-{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
 {% assign article_summary = page.summary | default: page.dek | default: page.short_dek %}
 
 <article class="prose">
   <header class="article-header">
-    <p class="kicker"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
     <h1>{{ page.title }}</h1>
     {% if article_summary %}<p class="article-summary">{{ article_summary }}</p>{% endif %}
-    <p class="meta">{{ page.author }} · {{ mins }} min read</p>
+    <p class="meta">
+      <span>{{ page.author }}</span>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    </p>
   </header>
 
   {% if page.image %}
@@ -29,6 +28,6 @@ layout: default
   </div>
 
   <footer class="article-footer">
-    <a class="read-more" href="{{ '/' | relative_url }}">← All essays</a>
+    <a class="back-link" href="{{ '/' | relative_url }}">← Silicon Valley Journal</a>
   </footer>
 </article>

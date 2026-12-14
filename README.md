@@ -26,12 +26,12 @@ Article body in Markdown.
 3. Generate a code-native SVG visual at `assets/images/slug.svg` (see below).
 4. Commit and push to `main`.
 
-The site automatically puts the newest article in the lead spot, lists older essays chronologically below, computes reading time, and updates search (`search.json`), RSS (`feed.xml`), and `sitemap.xml`.
+The site automatically puts the newest article in the lead spot, lists older essays chronologically below, and updates search (`search.json`), RSS (`feed.xml`), and `sitemap.xml`.
 
 ## Visuals rule: code-native only
 
 - **No raster images (PNG, JPG, WebP, GIF).** Every visual must be AI-generated as native code on the machine—lightweight standalone SVG in `assets/images/` (or minimal inline vector/canvas code) so the site stays tiny, instant, crisp at every DPI, and free of image-hosting or caching bloat.
-- **Standard frame:** `640×400` (`16:10`, `viewBox="0 0 640 400"`), styled as **ink-on-paper diagrams** (`#f4f2ec` subtle vellum ground, `#1a1a18` ink, `#e3e0d6` faint grid, `#274736` forest green and `#9a5b25` amber accents) so every essay's graphic integrates natively with the paper page at both hero and thumbnail sizes.
+- **Standard frame:** `640×400` (`16:10`, `viewBox="0 0 640 400"`), styled as **transparent ink-on-paper diagrams** (no outer border box, no grid clutter, charcoal `#1a1a18` ink with `#274736` forest green and `#9a5b25` amber accents) so every visual floats directly on the `#faf9f6` page.
 - `image` is optional—text-only essays still render cleanly without broken frames.
 
 > This repository is **public**. Keep unpublished drafts local until ready to publish.

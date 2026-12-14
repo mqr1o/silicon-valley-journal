@@ -44,7 +44,7 @@
         link.className = 'search-result';
         link.href = a.url;
         const meta = document.createElement('small');
-        meta.textContent = [a.date, a.author].filter(Boolean).join(' · ');
+        meta.textContent = [a.author, a.date].filter(Boolean).join('   ');
         const title = document.createElement('h3');
         title.textContent = a.title;
         link.append(meta, title);

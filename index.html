@@ -6,20 +6,16 @@ layout: default
   <p class="empty-state">No essays published yet.</p>
 {% else %}
   {% assign latest = site.posts.first %}
-  {% assign latest_words = latest.content | number_of_words %}
-  {% assign latest_mins = latest_words | plus: 199 | divided_by: 200 %}
-  {% if latest_mins < 1 %}{% assign latest_mins = 1 %}{% endif %}
   {% assign latest_summary = latest.summary | default: latest.dek | default: latest.short_dek %}
 
   <section class="lead-post switcher" aria-label="Latest essay">
     <div class="lead-copy">
-      <p class="kicker">Latest · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time></p>
       <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
       {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
-      <div class="cluster lead-footer">
-        <p class="meta">{{ latest.author }} · {{ latest_mins }} min read</p>
-        <a class="read-more" href="{{ latest.url | relative_url }}">Read essay →</a>
-      </div>
+      <p class="meta">
+        <span>{{ latest.author }}</span>
+        <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
+      </p>
     </div>
     {% if latest.image %}
     <a class="frame visual-link" href="{{ latest.url | relative_url }}" aria-label="Read {{ latest.title | escape }}">
@@ -29,20 +25,18 @@ layout: default
   </section>
 
   {% if site.posts.size > 1 %}
-  <section class="archive" aria-label="Archive">
-    <h2 class="section-label">Archive</h2>
+  <section class="archive" aria-label="More essays">
     <ol class="post-list">
       {% for post in site.posts offset:1 %}
-        {% assign words = post.content | number_of_words %}
-        {% assign mins = words | plus: 199 | divided_by: 200 %}
-        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
         {% assign post_summary = post.summary | default: post.dek | default: post.short_dek %}
         <li class="post-item with-sidebar">
           <div class="post-main">
-            <p class="post-kicker"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></p>
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
-            <p class="meta">{{ post.author }} · {{ mins }} min read</p>
+            <p class="meta">
+              <span>{{ post.author }}</span>
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+            </p>
           </div>
           {% if post.image %}
           <a class="post-thumb frame visual-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
