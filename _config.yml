@@ -1,0 +1,32 @@
+title: Silicon Valley Journal
+description: Ideas worth understanding. A journal of science, technology, and the people building what comes next.
+url: https://mqr1o.github.io
+baseurl: /silicon-valley-journal
+repository: mqr1o/silicon-valley-journal
+timezone: America/Los_Angeles
+markdown: kramdown
+highlighter: rouge
+permalink: /articles/:title/
+future: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
+      author: Editorial draft
+      review_status: AI-assisted draft · Pending founder review
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - templates
+  - research
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - tmp
+  - scripts
+  - node_modules
+  - package.json
+  - package-lock.json
+  - .github

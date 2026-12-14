@@ -1,0 +1,27 @@
+---
+layout: default
+description: The founding edition of Silicon Valley Journal. Inside the Riemann hypothesis, the remarkable 1859 paper behind it, and the difference between evidence and proof.
+---
+<div class="edition-strip shell"><span><b>VOL. 01</b> &nbsp; / &nbsp; THE FOUNDING EDITION</span><span>A closer look at the ideas that endure.</span><span>DECEMBER 2026</span></div>
+<section class="front-page shell" id="science" aria-labelledby="lead-title">
+  {% assign lead = site.posts | where: 'featured', true | first %}
+  <article class="lead-story">
+    <p class="eyebrow">SCIENCE &amp; MATHEMATICS <span>—</span> THE BIG IDEA</p>
+    <h1 id="lead-title"><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h1>
+    <p class="lead-dek">{{ lead.dek }}</p>
+    <div class="story-meta"><span class="author-rule"></span><span>{{ lead.author }}<br><small>{{ lead.reading_time }} MIN READ · EXPLAINER</small></span></div>
+    <a class="read-link" href="{{ lead.url | relative_url }}">Read the full story <span aria-hidden="true">→</span></a>
+    <div class="lead-note"><span class="small-label">A QUESTION THAT HAS OUTLASTED GENERATIONS</span><p>One line in the complex plane.<br>An infinite number of possibilities.</p></div>
+  </article>
+  <figure class="lead-figure"><a href="{{ lead.url | relative_url }}#critical-line"><img src="{{ '/assets/images/critical-line.svg' | relative_url }}" alt="Eight early nontrivial zeros of the Riemann zeta function, aligned on the vertical critical line at real part one-half." width="640" height="770"></a><figcaption><span>THE CRITICAL LINE</span> A selection of early zeros; the hypothesis concerns every nontrivial zero. Illustration: SVJ.</figcaption></figure>
+  <aside class="front-sidebar" aria-label="Inside the edition">
+    <h2 class="section-kicker">INSIDE THE EDITION</h2>
+    {% for post in site.posts %}{% unless post.featured %}
+    <article class="side-story"><p class="eyebrow">{{ post.category | upcase }}</p>{% if post.illustration %}<a href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img class="side-image" src="{{ post.illustration | relative_url }}" alt="" width="400" height="240"></a>{% endif %}<h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.short_dek }}</p><span class="reading-time">{{ post.reading_time }} MIN READ <span aria-hidden="true">↗</span></span></article>
+    {% endunless %}{% endfor %}
+    <a href="{{ '/about/#founders' | relative_url }}" class="founders-note"><span class="small-label">A NOTE FROM THE FOUNDING EDITION</span><p>Big questions.<br>A fresh point of view.</p><span>Meet Aansh &amp; Jack →</span></a>
+  </aside>
+</section>
+<section class="fact-strip shell" aria-label="Riemann hypothesis at a glance"><div><span class="fact-number">1859</span><span>The year Riemann<br>posed the hypothesis</span></div><div><span class="fact-number">½</span><span>The real part of every<br>nontrivial zero, if true</span></div><div><span class="fact-number">∞</span><span>Why any finite check<br>falls short of proof</span></div><div><span class="fact-status">STILL OPEN</span><span>A Millennium Prize Problem<br><a href="https://www.claymath.org/millennium/riemann-hypothesis/">Status: Clay Mathematics Institute ↗</a></span></div></section>
+<section class="reading-room shell" id="reading-room" aria-labelledby="reading-title"><div class="section-heading"><h2 id="reading-title">The Reading Room</h2><span>GO BEYOND THE HEADLINE</span></div><div class="reading-grid">{% for post in site.posts %}<article><span class="reading-index">0{{ forloop.index }}</span><div><p class="eyebrow">{{ post.category | upcase }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.short_dek | default: post.dek }}</p><a class="read-link" href="{{ post.url | relative_url }}">Read story →</a></div></article>{% endfor %}</div></section>
+<section class="editorial-banner shell"><div><span class="small-label">OUR EDITORIAL PROMISE</span><h2>Curiosity first.<br>Evidence, always.</h2></div><div><p>A new journal, founded by Aansh Bali and Jack Ten Bosch, for people who want to understand the ideas behind the headlines.</p><p class="banner-disclosure">This founding preview contains AI-assisted editorial drafts awaiting founder review. Every piece links to its sources.</p><a class="read-link" href="{{ '/about/' | relative_url }}">The story behind the Journal →</a></div></section>

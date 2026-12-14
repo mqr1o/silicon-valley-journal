@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="article-page shell">
+  <div class="article-breadcrumb"><a href="{{ '/' | relative_url }}">Front Page</a><span>/</span>{{ page.category }}</div>
+  <header class="article-heading"><p class="eyebrow">{{ page.category | upcase }} <span>—</span> {{ page.format | default: 'EXPLAINER' | upcase }}</p><h1>{{ page.title }}</h1><p class="article-dek">{{ page.dek }}</p><div class="article-byline"><div><b>{{ page.author }}</b><span>{{ page.date | date: '%B %-d, %Y' }} · {{ page.reading_time }} min read</span></div><div class="article-actions"><button data-save-article class="outline-button" aria-pressed="false">Save article</button><button data-share-article class="outline-button">Share ↗</button><button data-print class="icon-button" aria-label="Print article">⎙</button></div></div><p class="review-disclosure">{{ page.review_status }}</p></header>
+  {% if page.featured %}<figure class="article-hero"><img src="{{ '/assets/images/critical-line.svg' | relative_url }}" alt="The first eight positive imaginary parts of zeta zeros on the critical line at real part one-half." width="640" height="770"><figcaption>The first eight positive-height nontrivial zeros, rounded for display. A finite picture cannot settle an infinite claim. Original SVJ illustration.</figcaption></figure>{% endif %}
+  <div class="article-columns"><aside class="article-rail"><span class="small-label">IN THIS STORY</span><nav id="article-toc" aria-label="Article sections"></nav><div class="rail-note"><span class="small-label">THE FOUNDING EDITION</span><p>Science.<br>Technology.<br>Ideas.</p><a href="{{ '/about/' | relative_url }}">About the Journal →</a></div></aside><div class="article-body">{{ content }}</div></div>
+  <div class="article-end"><span>◆</span><p>Keep asking better questions.</p><a class="read-link" href="{{ '/#reading-room' | relative_url }}">More from the founding edition →</a></div>
+</article>
