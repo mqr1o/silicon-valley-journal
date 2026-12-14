@@ -8,44 +8,43 @@ layout: default
   {% assign latest = site.posts.first %}
   {% assign latest_summary = latest.summary | default: latest.dek | default: latest.short_dek %}
 
-  <section class="lead-post switcher" aria-label="Latest essay">
-    <div class="lead-copy">
-      <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
-      {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
-      <p class="meta">
-        <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
-        {% if latest.author %}<span>{{ latest.author }}</span>{% endif %}
-      </p>
-    </div>
+  <div class="front">
+  <section class="lead-post" aria-label="Latest essay">
+    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
     {% if latest.image %}
     <a class="frame visual-link" href="{{ latest.url | relative_url }}" aria-label="Read {{ latest.title | escape }}">
       <img src="{{ latest.image | relative_url }}?v={{ asset_v }}" alt="{{ latest.image_alt | default: latest.title | escape }}" width="640" height="400">
     </a>
     {% endif %}
+    {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
+    <p class="meta">
+      <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
+      {% if latest.author %}<span>{{ latest.author }}</span>{% endif %}
+    </p>
   </section>
 
-  {% if site.posts.size > 1 %}
-  <section class="archive" aria-label="More essays">
-    <ol class="post-list">
-      {% for post in site.posts offset:1 %}
-        {% assign post_summary = post.summary | default: post.dek | default: post.short_dek %}
-        <li class="post-item with-sidebar">
-          <div class="post-main">
-            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-            {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
-            <p class="meta">
-              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
-              {% if post.author %}<span>{{ post.author }}</span>{% endif %}
-            </p>
-          </div>
-          {% if post.image %}
-          <a class="post-thumb frame visual-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-            <img src="{{ post.image | relative_url }}?v={{ asset_v }}" alt="" width="640" height="400" loading="lazy" decoding="async">
-          </a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ol>
-  </section>
-  {% endif %}
+  {% for side in (0..1) %}
+  <ol class="post-list" aria-label="More essays">
+    {% for post in site.posts offset:1 %}
+      {% assign column = forloop.index0 | modulo: 2 %}
+      {% if column == side %}
+      {% assign post_summary = post.summary | default: post.dek | default: post.short_dek %}
+      <li class="post-item">
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
+        {% if post.image %}
+        <a class="frame visual-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ post.image | relative_url }}?v={{ asset_v }}" alt="" width="640" height="400" loading="lazy" decoding="async">
+        </a>
+        {% endif %}
+        <p class="meta">
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+          {% if post.author %}<span>{{ post.author }}</span>{% endif %}
+        </p>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+  {% endfor %}
+  </div>
 {% endif %}

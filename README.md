@@ -45,7 +45,7 @@ git config core.hooksPath .githooks
 `scripts/check-invariants.py` runs before every push and on GitHub Actions to enforce:
 
 1. Single layout shell (`default`) with inlined CSS/JS, zero external origins, and zero inline `style=` attributes.
-2. Pure native Times New Roman on five fixed sizes (`14, 18, 20, 24, 36px`), with monospace only for code.
+2. Pure native Times New Roman on six fixed sizes (`14, 18, 20, 24, 36px`, plus `56px` for the nameplate only), with monospace only for code.
 3. Strict 4px spacing scale and `content-visibility: auto` on archive rows.
 4. Code-native SVG visuals only (zero raster files, valid XML, `640×400`, `<= 8 KB`, no embedded `<image>`).
 5. Minimal `_posts/YYYY-MM-DD-slug.md` contract (required `title`, no legacy bloat keys).

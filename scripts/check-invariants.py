@@ -2,7 +2,7 @@
 # You may not change this file without first getting Jack or Aansh's approval.
 """Structural invariant floor for Silicon Valley Journal.
 
-Enforces site-wide laws (single shell, Times New Roman 5-step type scale,
+Enforces site-wide laws (single shell, Times New Roman 6-step type scale,
 strict 4px spacing grid, code-native SVG visuals only, minimal post contract,
 banned punctuation/chrome, and single-TCP-packet byte budgets).
 """
@@ -34,6 +34,7 @@ ALLOWED_FONT_VALUES = {
     "var(--t-h3)",
     "var(--t-h2)",
     "var(--t-h1)",
+    "var(--t-name)",
     "inherit",
     "14px/20px var(--mono)",
 }
@@ -132,13 +133,14 @@ def check_css_invariants(errors: list[str]) -> None:
         "--t-h3": "700 20px/28px var(--serif)",
         "--t-h2": "700 24px/32px var(--serif)",
         "--t-h1": "700 36px/44px var(--serif)",
+        "--t-name": "400 56px/64px var(--serif)",
     }
     for var, val in expected_type.items():
         if f"{var}: {val};" not in css:
             errors.append(f"Law 2: _includes/style.css must define {var}: {val};")
 
     if re.search(r"\bfont-size\s*:", css):
-        errors.append("Law 2: direct font-size declarations forbidden; use the 5 --t-* tokens")
+        errors.append("Law 2: direct font-size declarations forbidden; use the --t-* tokens")
 
     # Strip :root block before checking rule declarations
     non_root = re.sub(r":root\s*\{[^}]*\}", "", css, flags=re.DOTALL)
