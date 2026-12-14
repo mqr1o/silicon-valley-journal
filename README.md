@@ -16,23 +16,32 @@ GitHub Pages builds this Jekyll site directly from `main`. No Actions workflow o
 title: "Your headline"
 author: Jack Ten Bosch
 summary: "Optional one-line summary."
+image: /assets/images/slug.svg
+image_alt: "Short description of the visual."
 ---
 
 Article body in Markdown.
 ```
 
-3. Commit and push to `main`.
+3. Generate a code-native SVG visual at `assets/images/slug.svg` (see below).
+4. Commit and push to `main`.
 
-The site automatically lists articles newest-first, computes reading time, and updates search (`search.json`), RSS (`feed.xml`), and `sitemap.xml`.
+The site automatically puts the newest article in the lead spot, lists older essays chronologically below, computes reading time, and updates search (`search.json`), RSS (`feed.xml`), and `sitemap.xml`.
 
-Optional front-matter fields for articles with a figure: `image`, `image_alt`, `image_caption`.
+## Visuals rule: code-native only
+
+- **No raster images (PNG, JPG, WebP, GIF).** Every visual must be AI-generated as native code on the machine—lightweight standalone SVG in `assets/images/` (or minimal inline vector/canvas code) so the site stays tiny, instant, crisp at every DPI, and free of image-hosting or caching bloat.
+- **Standard frame:** `640×400` (`16:10`, `viewBox="0 0 640 400"`), matching the journal palette (`#18251e` deep forest plate, `#d9c084` / `#f0dfa9` gold accent, `#8fb39a` sage, `#f0eee2` cream text) so every essay's graphic reads cleanly both as a lead hero and as an archive thumbnail.
+- `image` is optional—text-only essays still render cleanly without broken frames.
 
 > This repository is **public**. Keep unpublished drafts local until ready to publish.
 
 ## Structure
 
-- `_posts/` — published articles (`YYYY-MM-DD-slug.md`)
-- `_layouts/` — page shell and article template
-- `assets/` — stylesheet (`style.css`), search script (`app.js`), images
+- `_posts/` — published essays (`YYYY-MM-DD-slug.md`)
+- `_layouts/` — page shell and essay template
+- `assets/images/` — code-native SVG visuals (`640×400`)
+- `assets/style.css` — 4px-grid stylesheet
+- `assets/app.js` — lightweight modal search
 - `templates/article.md` — minimal article starter
 - `_config.yml` — site settings and defaults

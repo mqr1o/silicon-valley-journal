@@ -10,14 +10,21 @@ layout: default
   {% if latest_mins < 1 %}{% assign latest_mins = 1 %}{% endif %}
   {% assign latest_summary = latest.summary | default: latest.dek | default: latest.short_dek %}
 
-  <section class="lead-post" aria-label="Latest essay">
-    <p class="kicker">Latest · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time></p>
-    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
-    {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
-    <div class="lead-footer">
-      <p class="meta">{{ latest.author }} · {{ latest_mins }} min read</p>
-      <a class="read-more" href="{{ latest.url | relative_url }}">Read essay →</a>
+  <section class="lead-post{% if latest.image %} has-visual{% endif %}" aria-label="Latest essay">
+    <div class="lead-copy">
+      <p class="kicker">Latest · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time></p>
+      <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+      {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
+      <div class="lead-footer">
+        <p class="meta">{{ latest.author }} · {{ latest_mins }} min read</p>
+        <a class="read-more" href="{{ latest.url | relative_url }}">Read essay →</a>
+      </div>
     </div>
+    {% if latest.image %}
+    <a class="lead-visual" href="{{ latest.url | relative_url }}" aria-label="Read {{ latest.title | escape }}">
+      <img src="{{ latest.image | relative_url }}" alt="{{ latest.image_alt | default: latest.title | escape }}" width="640" height="400">
+    </a>
+    {% endif %}
   </section>
 
   {% if site.posts.size > 1 %}
@@ -29,13 +36,18 @@ layout: default
         {% assign mins = words | plus: 199 | divided_by: 200 %}
         {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
         {% assign post_summary = post.summary | default: post.dek | default: post.short_dek %}
-        <li class="post-item">
+        <li class="post-item{% if post.image %} has-thumb{% endif %}">
           <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
           <div class="post-item-body">
             <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
             {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
             <p class="meta">{{ post.author }} · {{ mins }} min read</p>
           </div>
+          {% if post.image %}
+          <a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ post.image | relative_url }}" alt="" width="640" height="400" loading="lazy">
+          </a>
+          {% endif %}
         </li>
       {% endfor %}
     </ol>
