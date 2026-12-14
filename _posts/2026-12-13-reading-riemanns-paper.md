@@ -9,9 +9,9 @@ illustration: /assets/images/paper.svg
 ---
 ## The paper on the desk
 
-**Author:** Bernhard Riemann  
-**Published:** November 1859, *Monatsberichte der Berliner Akademie*  
-**Title:** *Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse*  
+**Author:** Bernhard Riemann<br>
+**Published:** November 1859, *Monatsberichte der Berliner Akademie*<br>
+**Title:** *Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse*<br>
 **English title:** *On the Number of Prime Numbers less than a Given Quantity*
 
 Clay’s archive describes the work as six manuscript pages. The linked Wilkins translation is a ten-page PDF including its title page; these are different presentations of the same historical work. [The archive explains the provenance](https://www.claymath.org/collections/riemanns-1859-manuscript/).

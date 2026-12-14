@@ -6,7 +6,7 @@ The Riemann hypothesis was the topic confirmed by Aansh. No particular modern cl
 - Clay Mathematics Institute, [Riemann’s 1859 Manuscript](https://www.claymath.org/collections/riemanns-1859-manuscript/). Publication provenance, six manuscript pages, archive attribution.
 - Bernhard Riemann, [On the Number of Prime Numbers less than a Given Quantity](https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf), November 1859; translated by David R. Wilkins, preliminary December 1998 version. Read for opening Euler product, analytic continuation, functional equation, hypothesis, and prime-counting construction. Modern translation remains copyright its translator. Linked, not republished.
 - [Manuscript scan](https://www.claymath.org/wp-content/uploads/2023/04/riemann1859.pdf), hosted by Clay with Göttingen Library provenance. Linked, not republished.
-- Enrico Bombieri, official problem description, linked from Clay’s current problem page. Used for the equivalent prime-counting error bound. Follow the exact source link in the published feature.
+- Enrico Bombieri, [official problem description](https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf), linked from Clay’s current problem page. Used for the equivalent prime-counting error bound. Follow the exact source link in the published feature.
 - NIST, [DLMF 25.2](https://dlmf.nist.gov/25.2), definition, domain of the convergent series, and analytic continuation.
 - NIST, [DLMF 25.10](https://dlmf.nist.gov/25.10), nontrivial zeros, strip, symmetry, critical line, and formal hypothesis.
 

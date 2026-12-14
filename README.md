@@ -41,4 +41,8 @@ Open `http://localhost:4000/silicon-valley-journal/`.
 
 External Google Fonts are optional enhancements; local serif and sans-serif fallbacks keep the site usable if they are blocked. Search and reading controls use JavaScript; all articles and navigation render without it. No analytics, newsletter signup, paywall, or fake market data is included.
 
+## Verified launch
+
+GitHub Pages built and deployed successfully. Desktop (1440px) and mobile (390px) layouts were visually inspected. All internal links/assets in the generated pages resolved; all three article pages rendered, search returned results, article saving persisted after reload, and RSS/sitemap XML parsed. The public `search.json` endpoint returned three article records over unauthenticated HTTPS. Jack’s invitation was pending at handoff; no other additional collaborators were present.
+
 No license for republication of editorial content is granted. Source articles and brand belong to their respective authors/owners. Any external documents retain their original terms.
