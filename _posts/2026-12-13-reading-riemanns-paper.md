@@ -1,6 +1,5 @@
 ---
 title: "Six manuscript pages. A question for the ages."
-author: Editorial draft
 summary: "A reading companion to the 1859 paper that changed the way mathematicians study prime numbers."
 image: /assets/images/riemann-1859.svg
 image_alt: "Six stacked archival folio pages representing Riemann's 1859 paper with the Euler product formula."

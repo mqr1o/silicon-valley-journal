@@ -14,7 +14,6 @@ defaults:
       type: posts
     values:
       layout: article
-      author: Silicon Valley Journal
 exclude:
   - AGENTS.md
   - README.md

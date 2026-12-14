@@ -14,7 +14,7 @@ layout: null
     <link href="{{ post.url | absolute_url }}"/>
     <id>{{ post.url | absolute_url }}</id>
     <updated>{{ post.date | date_to_xmlschema }}</updated>
-    <author><name>{{ post.author | xml_escape }}</name></author>
+    <author><name>{{ post.author | default: site.title | xml_escape }}</name></author>
     <summary>{{ post.summary | default: post.dek | default: post.short_dek | default: '' | xml_escape }}</summary>
   </entry>
   {% endfor %}

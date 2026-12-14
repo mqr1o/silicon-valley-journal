@@ -13,8 +13,8 @@ layout: default
       <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
       {% if latest_summary %}<p class="lead-summary">{{ latest_summary }}</p>{% endif %}
       <p class="meta">
-        <span>{{ latest.author }}</span>
         <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
+        {% if latest.author %}<span>{{ latest.author }}</span>{% endif %}
       </p>
     </div>
     {% if latest.image %}
@@ -34,8 +34,8 @@ layout: default
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             {% if post_summary %}<p class="post-summary">{{ post_summary }}</p>{% endif %}
             <p class="meta">
-              <span>{{ post.author }}</span>
               <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+              {% if post.author %}<span>{{ post.author }}</span>{% endif %}
             </p>
           </div>
           {% if post.image %}

@@ -35,7 +35,7 @@
 
   <!-- Pole at s = 1 -->
   <circle cx="360" cy="200" r="18" fill="none" stroke="#9a5b25" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="360" cy="200" r="5.5" fill="#faf9f6" stroke="#9a5b25" stroke-width="2.2"/>
+  <circle cx="360" cy="200" r="5.5" fill="#f4f2ec" stroke="#9a5b25" stroke-width="2.2"/>
 
   <!-- Minimal labels -->
   <g font-family="Georgia,serif" font-size="14" fill="#4f4f4a">

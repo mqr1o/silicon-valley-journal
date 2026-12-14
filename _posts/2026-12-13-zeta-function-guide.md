@@ -1,6 +1,5 @@
 ---
 title: "A beginner’s guide to the zeta function"
-author: Editorial draft
 summary: "An infinite sum, a complex plane, and the small but essential distinction between a function and a formula."
 image: /assets/images/zeta-function.svg
 image_alt: "The complex plane split at Re(s) = 1, showing the convergent infinite sum for Re(s) > 1, the pole at s = 1, and analytic continuation across the plane."
