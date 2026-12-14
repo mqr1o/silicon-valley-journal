@@ -7,21 +7,16 @@ layout: default
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
 {% assign article_summary = page.summary | default: page.dek | default: page.short_dek %}
 
-<article class="prose stack" style="--stack-space: var(--space-l)">
-  <header class="article-header stack" style="--stack-space: var(--space-xs)">
+<article class="prose">
+  <header class="article-header">
+    <p class="kicker"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
     <h1>{{ page.title }}</h1>
-    {% if article_summary %}<p class="summary">{{ article_summary }}</p>{% endif %}
-    <p class="meta">
-      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
-      <span aria-hidden="true">·</span>
-      <span>{{ page.author }}</span>
-      <span aria-hidden="true">·</span>
-      <span>{{ mins }} min read</span>
-    </p>
+    {% if article_summary %}<p class="article-summary">{{ article_summary }}</p>{% endif %}
+    <p class="meta">{{ page.author }} · {{ mins }} min read</p>
   </header>
 
   {% if page.image %}
-  <figure class="article-figure stack" style="--stack-space: var(--space-xs)">
+  <figure class="article-figure">
     <div class="frame">
       <img src="{{ page.image | relative_url }}?v={{ asset_v }}" alt="{{ page.image_alt | default: page.title | escape }}" width="640" height="400">
     </div>
@@ -29,7 +24,7 @@ layout: default
   </figure>
   {% endif %}
 
-  <div class="article-body stack" style="--stack-space: var(--space-m)">
+  <div class="article-body">
     {{ content }}
   </div>
 
