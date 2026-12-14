@@ -6,7 +6,6 @@
   <title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title }}</title>
   {% assign meta_desc = page.summary | default: page.description | default: site.description %}
   <meta name="description" content="{{ meta_desc | escape }}">
-  <meta name="theme-color" content="#faf9f6">
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
   <meta property="og:description" content="{{ meta_desc | escape }}">
   <meta property="og:type" content="{% if page.layout == 'article' %}article{% else %}website{% endif %}">
@@ -16,11 +15,30 @@
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}?v={{ asset_v }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <style>{% include style.css %}</style>
+  <script>
+    let t = '';
+    try { t = localStorage.theme || ''; } catch (e) {}
+    const root = document.documentElement.style;
+    root.colorScheme = t;
+    addEventListener('change', e => { if (e.target.name === 'theme') localStorage.theme = root.colorScheme = e.target.value; });
+    addEventListener('DOMContentLoaded', () => {
+      document.querySelector('.options').value = t;
+      document.querySelector('.today').textContent = new Date().toLocaleDateString('en-US', { dateStyle: 'full' });
+    });
+  </script>
 </head>
 <body data-baseurl="{{ site.baseurl }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="center">
-    <header class="site-header cluster">
+    <header class="site-header">
+      <div class="topbar cluster">
+        <span class="today"></span>
+        <select class="options" name="theme" aria-label="Theme">
+          <option value="">Match device</option>
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+      </div>
       <a class="wordmark" href="{{ '/' | relative_url }}">Silicon Valley Journal</a>
       <nav class="site-nav cluster" aria-label="Main navigation">
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
@@ -33,11 +51,7 @@
 
     <footer class="site-footer cluster">
       <span>Silicon Valley Journal</span>
-      <span class="footer-links cluster">
-        <a href="{{ '/about/' | relative_url }}">About</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-        <a href="https://github.com/{{ site.repository }}">GitHub</a>
-      </span>
+      <a href="https://github.com/{{ site.repository }}">GitHub</a>
     </footer>
   </div>
 
